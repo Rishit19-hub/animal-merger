@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------------------
+   Cozy productivity palette: warm cream background, soft brown ink, sage and
+   peach accents. Calming, low-contrast, easy on the eyes for long study sessions.
+---------------------------------------------------------------------------- */
+:root {
+  --background: #fdf6ec; /* warm cream */
+  --surface: #fffdf8; /* card */
+  --surface-alt: #f4ebdd; /* muted panel */
+  --foreground: #4a3f35; /* soft brown ink */
+  --muted: #9b8c7a; /* secondary text */
+  --border: #e7d9c4;
+  --accent: #7fa67f; /* sage green */
+  --accent-strong: #5e8a5e;
+  --peach: #f2b8a0; /* warm peach */
+  --apple: #e2574c; /* apple red */
+  --gold: #e7b84f; /* apple highlight */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-peach: var(--peach);
+  --color-apple: var(--apple);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-body);
+  --font-pixel: var(--font-pixel);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Crisp pixel-art rendering for any sprite/scaled elements. */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ----------------------------------------------------------------------------
+   Pixel cat animations
+---------------------------------------------------------------------------- */
+@keyframes cat-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes cat-jump {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-22px); }
+  55% { transform: translateY(0); }
+  70% { transform: translateY(-8px); }
+}
+@keyframes cat-purr {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-1.5px) rotate(-1deg); }
+  75% { transform: translateX(1.5px) rotate(1deg); }
+}
+@keyframes cat-happy {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(6px) scale(0.8); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-28px) scale(1.1); }
+}
+
+.anim-idle { animation: cat-idle 2.6s ease-in-out infinite; }
+.anim-jump { animation: cat-jump 0.7s ease-in-out; }
+.anim-purr { animation: cat-purr 0.35s ease-in-out 3; }
+.anim-happy { animation: cat-happy 0.5s ease-in-out 2; }
+.anim-eat { animation: cat-happy 0.4s ease-in-out 3; }
+.anim-play { animation: cat-jump 0.7s ease-in-out 2; }
+
+.tail-wag { animation: tail-wag 0.6s ease-in-out infinite; transform-origin: top left; }
+.float-up { animation: float-up 1.1s ease-out forwards; }
